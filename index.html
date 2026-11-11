@@ -49,100 +49,95 @@
         }
 
         /* =========================================================
-   2. HEADER BRANDING & LOGO PENGABDIAN (POJOK KIRI ATAS)
+   2. HEADER BRANDING & LOGO PENGABDIAN (RINGKAS & ANTI-NABRAK)
    ========================================================= */
         .header-card {
             position: absolute;
-            top: max(12px, env(safe-area-inset-top, 12px));
-            left: 12px;
+            top: max(10px, env(safe-area-inset-top, 10px));
+            left: 10px;
             z-index: 1000;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            padding: 10px 14px;
-            border-radius: 16px;
-            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            max-width: calc(100vw - 72px);
-            width: auto;
+            padding: 7px 11px;
+            border-radius: 14px;
+            box-shadow: 0 6px 22px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            width: fit-content;
+            max-width: calc(100vw - 76px);
             pointer-events: auto;
-            transition: all 0.25s ease;
+            transition: all 0.22s ease;
         }
 
-        /* Baris Logo Instansi Pengabdian */
+        /* Baris 6 Logo Instansi Pengabdian (Seimbang & Proporsional di Semua Layar) */
         .partner-logos-bar {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding-bottom: 7px;
-            margin-bottom: 7px;
+            flex-wrap: wrap;
+            gap: 5px 6px;
+            padding-bottom: 4px;
+            margin-bottom: 4px;
             border-bottom: 1px solid #e2e8f0;
         }
 
         .partner-logo-item {
-            height: 22px;
+            height: 16px;
             width: auto;
             object-fit: contain;
             display: block;
+            flex-shrink: 0;
             filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.04));
         }
 
         .partner-logo-item.logo-wide {
-            height: 19px;
+            height: 12.5px;
         }
 
-        .partner-tag {
-            margin-left: auto;
-            font-size: 9.5px;
-            font-weight: 700;
-            color: #0369a1;
-            background: #e0f2fe;
-            padding: 2px 7px;
-            border-radius: 999px;
-            letter-spacing: 0.2px;
-            white-space: nowrap;
+        .partner-logo-item.logo-medium {
+            height: 14px;
         }
 
         .brand-title {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            min-width: 0;
         }
 
         .brand-title h1 {
-            font-size: 14.5px;
+            font-size: 13px;
             font-weight: 800;
             color: #0f172a;
             margin: 0;
             line-height: 1.2;
             letter-spacing: -0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .subtitle {
-            font-size: 11px;
-            color: #64748b;
+            font-size: 10.5px;
+            color: #475569;
             margin: 2px 0 0 0;
-            font-weight: 500;
-        }
-
-        .header-meta-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-top: 6px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .meta-badge {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            font-size: 10px;
+            gap: 3px;
+            font-size: 9px;
             font-weight: 700;
-            padding: 2px 8px;
+            padding: 1.5px 6px;
             border-radius: 999px;
             background: #f1f5f9;
             color: #334155;
+            margin-left: auto;
+            flex-shrink: 0;
         }
 
         .meta-badge.online {
@@ -156,59 +151,88 @@
         }
 
         .status-indicator {
-            width: 9px;
-            height: 9px;
-            flex: 0 0 9px;
+            width: 8px;
+            height: 8px;
+            flex: 0 0 8px;
             border-radius: 50%;
             background-color: #10b981;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+            box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.22);
         }
 
         .status-indicator.offline-dot {
             background-color: #f59e0b;
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+            box-shadow: 0 0 0 2.5px rgba(245, 158, 11, 0.22);
         }
 
         /* =========================================================
    3. KONTROL PETA LEAFLET (LEGENDA, ZOOM, GPS, INFO)
    ========================================================= */
         .leaflet-top.leaflet-left {
-            top: 132px !important;
-            left: 12px !important;
+            top: 86px !important;
+            left: 10px !important;
+            z-index: 1001 !important;
         }
 
         .leaflet-top.leaflet-right {
-            top: max(12px, env(safe-area-inset-top, 12px)) !important;
-            right: 12px !important;
+            top: max(10px, env(safe-area-inset-top, 10px)) !important;
+            right: 10px !important;
+            z-index: 1005 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-end !important;
         }
 
-        /* Legenda tertutup (ikon tunggal) */
+        /* Legenda tertutup (ikon tunggal yang pasti bisa diklik di HP & Desktop) */
         .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
-            background: rgba(255, 255, 255, 0.95) !important;
+            background: rgba(255, 255, 255, 0.96) !important;
             backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
             border-radius: 12px !important;
-            border: 1px solid rgba(226, 232, 240, 0.9) !important;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14) !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15) !important;
             padding: 0 !important;
             width: 40px !important;
             height: 40px !important;
+            overflow: hidden !important;
+            cursor: pointer !important;
+            pointer-events: auto !important;
         }
 
-        .leaflet-control-layers:not(.leaflet-control-layers-expanded) .legend-header {
+        .leaflet-control-layers:not(.leaflet-control-layers-expanded) .legend-header,
+        .leaflet-control-layers:not(.leaflet-control-layers-expanded) .leaflet-control-layers-list {
             display: none !important;
+        }
+
+        .leaflet-control-layers:not(.leaflet-control-layers-expanded) > a.leaflet-control-layers-toggle {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 40px !important;
+            height: 40px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background-image: url(css/images/layers.png) !important;
+            background-size: 22px 22px !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            touch-action: manipulation !important;
         }
 
         /* Legenda terbuka */
         .leaflet-control-layers-expanded {
-            background: rgba(255, 255, 255, 0.97) !important;
-            backdrop-filter: blur(12px) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(14px) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
             border-radius: 16px !important;
-            border: 1px solid #e2e8f0 !important;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22) !important;
             padding: 12px 14px !important;
-            min-width: 185px !important;
+            min-width: 195px !important;
+            max-width: calc(100vw - 24px) !important;
             font-family: inherit !important;
+            pointer-events: auto !important;
         }
 
         .legend-header {
@@ -216,10 +240,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            height: 26px;
+            height: 28px;
             margin: 0 0 8px 0;
             padding-bottom: 6px;
             border-bottom: 1px solid #e2e8f0;
+            width: 100%;
         }
 
         .legend-title {
@@ -231,21 +256,23 @@
         }
 
         .legend-close {
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: #f1f5f9;
-            border: none;
+            border: 1px solid #e2e8f0;
             border-radius: 8px;
             color: #0f172a;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
-        .legend-close:hover {
+        .legend-close:hover,
+        .legend-close:active {
             background: #e2e8f0;
         }
 
@@ -256,27 +283,36 @@
             margin: 0 !important;
             padding: 0 !important;
             border: none !important;
+            width: 100% !important;
         }
 
         .leaflet-control-layers-overlays label,
         .leaflet-control-layers-base label,
-        .leaflet-layer-tree-header {
-            font-size: 12.5px !important;
+        .leaflet-layerstree-header,
+        .leaflet-layerstree-header label {
+            font-size: 13px !important;
             font-weight: 600 !important;
             color: #1e293b !important;
-            margin: 7px 0 !important;
+            margin: 4px 0 !important;
+            padding: 3px 2px !important;
             display: flex !important;
             align-items: center !important;
             gap: 8px !important;
             white-space: nowrap !important;
             cursor: pointer !important;
+            pointer-events: auto !important;
+            touch-action: manipulation !important;
         }
 
+        .leaflet-control-layers-selector,
         .leaflet-control-layers-overlays input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
+            width: 18px !important;
+            height: 18px !important;
+            margin: 0 !important;
             accent-color: #2563eb;
-            cursor: pointer;
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            flex-shrink: 0;
         }
 
         .leaflet-control.leaflet-control-layers.leaflet-control-layers-expanded>a.leaflet-control-layers-toggle,
@@ -331,10 +367,21 @@
             border-radius: 12px !important;
         }
 
-        /* Label Pos pada Peta */
+        /* Label Pos pada Peta - Pill Kontras Tinggi & Mudah Dibaca */
         .css_PosTracking_3 {
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
             pointer-events: none;
+        }
+        .css_PosTracking_3 > div {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(250, 204, 21, 0.75);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+            font-size: 11px !important;
+            line-height: 1.35;
+            letter-spacing: 0.2px;
         }
 
         /* =========================================================
@@ -443,25 +490,71 @@
         /* =========================================================
    5. NAVIGASI BAWAH SIMPEL & ERGONOMIS (SEMUA DEVICE)
    ========================================================= */
-        /* Peringatan Keluar Jalur */
+        /* Peringatan Keluar Jalur (Di Atas Dock Bawah, Bebas dari Tombol Zoom) */
         .offtrail-alert {
-            position: fixed;
-            top: 132px;
-            left: 62px;
-            right: 12px;
-            max-width: 420px;
-            z-index: 1005;
+            pointer-events: auto;
+            width: 100%;
+            max-width: 460px;
+            margin-bottom: 8px;
             background: linear-gradient(135deg, #dc2626, #b91c1c);
             color: #ffffff;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+            border: 1px solid rgba(254, 202, 202, 0.55);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.38);
             display: none;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            font-size: 12px;
+            gap: 8px;
+            font-size: 11.5px;
             font-weight: 600;
+            animation: offtrailPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes offtrailPop {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .offtrail-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 auto;
+        }
+
+        .offtrail-btn-direct {
+            background: #ffffff;
+            color: #b91c1c;
+            border: none;
+            border-radius: 9px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            white-space: nowrap;
+        }
+
+        .offtrail-btn-close {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 9px;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
         }
 
         .mobile-bottom-dock {
@@ -537,7 +630,7 @@
             flex: 0.9;
         }
 
-        /* Panel Bawah (Bottom Sheet) */
+        /* Panel Bawah (Bottom Sheet dengan Dukungan Swipe Gesture) */
         .tourist-sheet {
             pointer-events: auto;
             width: 100%;
@@ -549,30 +642,47 @@
             box-shadow: 0 10px 32px rgba(15, 23, 42, 0.22);
             border: 1px solid rgba(226, 232, 240, 0.95);
             overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            max-height: 340px;
+            transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            max-height: 360px;
             display: flex;
             flex-direction: column;
+            will-change: max-height;
         }
 
         .tourist-sheet.minimized {
             max-height: 54px;
         }
 
+        .tourist-sheet.dragging {
+            transition: none !important;
+        }
+
         .sheet-header {
             padding: 8px 14px 10px 14px;
-            cursor: pointer;
+            cursor: grab;
             user-select: none;
-            background: rgba(248, 250, 252, 0.9);
+            -webkit-user-select: none;
+            touch-action: none;
+            background: rgba(248, 250, 252, 0.92);
             border-bottom: 1px solid #e2e8f0;
         }
 
+        .sheet-header:active {
+            cursor: grabbing;
+        }
+
         .sheet-drag-handle {
-            width: 36px;
-            height: 4px;
-            background: #cbd5e1;
+            width: 40px;
+            height: 4.5px;
+            background: #94a3b8;
             border-radius: 999px;
             margin: 0 auto 6px auto;
+            transition: background 0.2s ease, width 0.2s ease;
+        }
+
+        .tourist-sheet.dragging .sheet-drag-handle {
+            background: #2563eb;
+            width: 48px;
         }
 
         .sheet-summary-row {
@@ -779,10 +889,65 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11px;
+            gap: 6px;
+            font-size: 10.5px;
             font-weight: 700;
             color: #334155;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+        }
+
+        .direction-toggle-pill {
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2.5px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            font-family: inherit;
+            transition: all 0.18s ease;
+        }
+
+        .direction-toggle-pill.descent {
+            background: #fef3c7;
+            border-color: #fde68a;
+            color: #b45309;
+        }
+
+        .pos4-safety-note {
+            margin-top: 7px;
+            padding: 7px 9px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #9f1239;
+            line-height: 1.45;
+            font-weight: 600;
+        }
+
+        .qr-share-details {
+            margin: 10px 0 12px 0;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 9px 12px;
+        }
+
+        .qr-share-details summary {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .route-progress-bar-bg {
@@ -944,7 +1109,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            flex-wrap: wrap;
+            gap: 8px 12px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
@@ -953,13 +1119,17 @@
         }
 
         .modal-partner-banner img {
-            height: 28px;
+            height: 24px;
             width: auto;
             object-fit: contain;
         }
 
         .modal-partner-banner img.logo-wide {
-            height: 23px;
+            height: 19px;
+        }
+
+        .modal-partner-banner img.logo-medium {
+            height: 21px;
         }
 
         .guide-step-list {
@@ -1000,40 +1170,41 @@
    ========================================================= */
         @media (max-width: 640px) {
             .header-card {
-                padding: 8px 11px;
-                max-width: calc(100vw - 68px);
-                border-radius: 14px;
+                top: max(10px, env(safe-area-inset-top, 10px));
+                left: 10px;
+                padding: 6px 10px;
+                max-width: calc(100vw - 76px);
+                border-radius: 13px;
             }
 
             .partner-logos-bar {
-                gap: 6px;
-                padding-bottom: 5px;
-                margin-bottom: 5px;
+                gap: 4px 5px;
+                padding-bottom: 4px;
+                margin-bottom: 4px;
             }
 
             .partner-logo-item {
-                height: 19px;
+                height: 14.5px;
+            }
+
+            .partner-logo-item.logo-medium {
+                height: 12.5px;
             }
 
             .partner-logo-item.logo-wide {
-                height: 16px;
-            }
-
-            .partner-tag {
-                font-size: 8.5px;
-                padding: 2px 6px;
+                height: 11px;
             }
 
             .brand-title h1 {
-                font-size: 13px;
+                font-size: 12px;
             }
 
             .subtitle {
-                font-size: 10px;
+                font-size: 9.5px;
             }
 
             .leaflet-top.leaflet-left {
-                top: 120px !important;
+                top: 80px !important;
                 left: 10px !important;
             }
 
@@ -1043,28 +1214,63 @@
             }
         }
 
+        @media (max-width: 360px) {
+            .header-card {
+                padding: 5px 8px;
+                max-width: calc(100vw - 74px);
+            }
+
+            .partner-logo-item {
+                height: 13px;
+            }
+
+            .partner-logo-item.logo-medium {
+                height: 11px;
+            }
+
+            .partner-logo-item.logo-wide {
+                height: 9.5px;
+            }
+
+            .brand-title h1 {
+                font-size: 11.5px;
+            }
+
+            .subtitle {
+                font-size: 9px;
+            }
+        }
+
         @media (min-width: 768px) {
             .header-card {
                 top: 16px;
                 left: 16px;
-                padding: 12px 16px;
-                max-width: 380px;
+                padding: 10px 14px;
+                max-width: 390px;
             }
 
             .partner-logo-item {
-                height: 26px;
+                height: 20px;
+            }
+
+            .partner-logo-item.logo-medium {
+                height: 17px;
             }
 
             .partner-logo-item.logo-wide {
-                height: 22px;
+                height: 15px;
             }
 
             .brand-title h1 {
-                font-size: 15.5px;
+                font-size: 14.5px;
+            }
+
+            .subtitle {
+                font-size: 11px;
             }
 
             .leaflet-top.leaflet-left {
-                top: 146px !important;
+                top: 104px !important;
                 left: 16px !important;
             }
 
@@ -1087,11 +1293,13 @@
 </head>
 
 <body>
-    <!-- 1. Header Card + Logo Program Pengabdian (Pojok Kiri Atas) -->
+    <!-- 1. Header Card + 6 Logo Program Pengabdian (Pojok Kiri Atas - Ringkas & Proporsional) -->
     <div class="header-card">
         <div class="partner-logos-bar"
-            title="Program Mahasiswa Berdampak - UNNES, Diktisaintek Berdampak, BIMA, & Kab. Klaten">
-            <img src="legend/logo-berdampak.png" alt="Logo Diktisaintek Berdampak" class="partner-logo-item">
+            title="Program Pengabdian - Diktisaintek Berdampak, Ditjen Risbang, BIMA, UNNES, & Kab. Klaten">
+            <img src="legend/logo-berdampak.png" alt="Logo Berdampak" class="partner-logo-item">
+            <img src="legend/logo-diktisaintek.webp" alt="Logo Diktisaintek Berdampak" class="partner-logo-item logo-wide">
+            <img src="legend/logo-risbang.webp" alt="Logo Ditjen Risbang" class="partner-logo-item logo-medium">
             <img src="legend/logo-bima.png" alt="Logo BIMA" class="partner-logo-item logo-wide">
             <img src="legend/logo-unnes.png" alt="Logo UNNES" class="partner-logo-item logo-wide">
             <img src="legend/logo-klaten.png" alt="Logo Kabupaten Klaten" class="partner-logo-item">
@@ -1099,28 +1307,27 @@
         <div class="brand-title">
             <span class="status-indicator" id="networkDot"></span>
             <h1>WebGIS Trekking Kalitalang</h1>
-        </div>
-        <p class="subtitle">Sistem Pemantauan Jalur & Pos Wisatawan</p>
-        <div class="header-meta-row">
             <span class="meta-badge online" id="networkBadge">● Online</span>
-            <span class="meta-badge">📏 2,14 km</span>
-            <span class="meta-badge">📍 5 Pos</span>
-            <span class="meta-badge">⛰️ 1.425 mdpl</span>
         </div>
-    </div>
-    <!-- Banner Peringatan Keluar Jalur (Muncul Otomatis Jika GPS > 35m dari Jalur) -->
-    <div class="offtrail-alert" id="offTrailBanner">
-        <div>
-            <strong>⚠️ Peringatan Keluar Jalur!</strong><br>
-            <span id="offTrailText">Anda berada di luar jalur resmi Kalitalang.</span>
-        </div>
-        <button type="button" onclick="focusNearestTrailPoint()"
-            style="background:#fff;color:#b91c1c;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;flex:0 0 auto;">Arahkan</button>
+        <p class="subtitle">📏 2,14 km • 📍 5 Pos • ⛰️ 1.425 mdpl</p>
     </div>
     <!-- Peta Utama -->
     <div id="map"></div>
     <!-- Dock Navigasi Bawah Simpel & Ramah Semua Device -->
     <div class="mobile-bottom-dock">
+        <!-- Banner Peringatan Keluar Jalur (Di Atas Tombol Bawah - Tidak Nabrak Zoom & Bisa Ditutup) -->
+        <div class="offtrail-alert" id="offTrailBanner">
+            <div style="min-width:0; flex:1;">
+                <strong>⚠️ Peringatan Keluar Jalur!</strong><br>
+                <span id="offTrailText">Anda berada di luar jalur resmi Kalitalang.</span>
+            </div>
+            <div class="offtrail-actions">
+                <button type="button" class="offtrail-btn-direct" onclick="focusNearestTrailPoint()"
+                    title="Arahkan ke titik jalur terdekat & sembunyikan peringatan">Arahkan</button>
+                <button type="button" class="offtrail-btn-close" onclick="dismissOffTrailAlert()"
+                    aria-label="Tutup peringatan" title="Tutup peringatan">✕</button>
+            </div>
+        </div>
         <div class="quick-action-bar">
             <button type="button" id="btn-locate" class="action-pill primary-locate"
                 title="Tampilkan & Ikuti Lokasi GPS Saya">
@@ -1139,7 +1346,7 @@
             </button>
         </div>
         <div class="tourist-sheet minimized" id="touristSheet">
-            <div class="sheet-header" onclick="toggleTouristSheet()">
+            <div class="sheet-header" id="touristSheetHeader">
                 <div class="sheet-drag-handle"></div>
                 <div class="sheet-summary-row">
                     <div class="sheet-summary-left">
@@ -1169,13 +1376,16 @@
                 <div class="tab-pane active" id="tab-pos">
                     <div class="pos-list-container" id="posListContainer"></div>
                 </div>
-                <!-- TAB 2: STATUS GPS, TIMER, KOMPAS & SIMPAN OFFLINE -->
+                <!-- TAB 2: STATUS GPS, ARAH NAIK/TURUN, TIMER, KOMPAS & EKSPOR GPX -->
                 <div class="tab-pane" id="tab-nav">
                     <div class="route-progress-card">
                         <div class="route-progress-header">
-                            <span id="progressLabelLeft">📍 Parkiran (0 m)</span>
+                            <span id="progressLabelLeft">📍 Parkiran → Pos 4</span>
                             <span id="progressPercentText">Progres: 0%</span>
-                            <span id="progressLabelRight">🏁 Pos 4 (2.139 m)</span>
+                            <button type="button" class="direction-toggle-pill" id="btnDirectionMode"
+                                onclick="toggleTrekDirection()" title="Ubah perhitungan arah mendaki (Naik) atau kembali (Turun)">
+                                <span id="directionModeLabel">⬆️ Arah Naik</span>
+                            </button>
                         </div>
                         <div class="route-progress-bar-bg">
                             <div class="route-progress-bar-fill" id="routeProgressBar"></div>
@@ -1192,7 +1402,7 @@
                                     class="telemetry-unit">mdpl</span></div>
                         </div>
                         <div class="telemetry-box">
-                            <div class="telemetry-label">Pos Berikut</div>
+                            <div class="telemetry-label" id="targetPosBoxLabel">Pos Berikut</div>
                             <div class="telemetry-val"><span id="statDistNext">--</span> <span
                                     class="telemetry-unit">m</span></div>
                         </div>
@@ -1216,11 +1426,17 @@
                             <i class="fas fa-compass"></i>
                             <span>Kompas</span>
                         </button>
-                        <button type="button" class="session-btn" onclick="downloadOfflineArea()" id="btnOfflineCache">
+                        <button type="button" class="session-btn" onclick="exportTrekGPX()"
+                            title="Unduh rekaman jejak perjalanan (.GPX)">
+                            <i class="fas fa-file-download"></i>
+                            <span>GPX</span>
+                        </button>
+                        <button type="button" class="session-btn" onclick="downloadOfflineArea()" id="btnOfflineCache"
+                            title="Simpan Peta Offline">
                             <i class="fas fa-download"></i>
                             <span id="offlineCacheLabel">Offline</span>
                         </button>
-                        <button type="button" class="session-btn" onclick="resetTrekSession()" title="Reset Timer"
+                        <button type="button" class="session-btn" onclick="resetTrekSession()" title="Reset Timer & Jejak"
                             style="flex:0 0 auto;padding:8px 10px;">
                             <i class="fas fa-redo"></i>
                         </button>
@@ -1245,9 +1461,11 @@
     <!-- Modal Panduan Penggunaan Peta & Identitas Pengabdian -->
     <div id="infoModal" class="modal-backdrop">
         <div class="modal-card">
-            <!-- Baris Logo Pengabdian di Dalam Modal Sambutan -->
+            <!-- Baris 6 Logo Pengabdian di Dalam Modal Sambutan -->
             <div class="modal-partner-banner">
-                <img src="legend/logo-berdampak.png" alt="Diktisaintek Berdampak">
+                <img src="legend/logo-berdampak.png" alt="Berdampak">
+                <img src="legend/logo-diktisaintek.webp" alt="Diktisaintek Berdampak" class="logo-wide">
+                <img src="legend/logo-risbang.webp" alt="Ditjen Risbang" class="logo-medium">
                 <img src="legend/logo-bima.png" alt="BIMA" class="logo-wide">
                 <img src="legend/logo-unnes.png" alt="UNNES" class="logo-wide">
                 <img src="legend/logo-klaten.png" alt="Kabupaten Klaten">
@@ -1264,28 +1482,55 @@
                 <div class="guide-step-item">
                     <div class="guide-step-icon"><i class="fas fa-location-arrow"></i></div>
                     <div>
-                        <b>1. Pelacakan GPS Real-Time:</b><br>
-                        Tekan tombol biru <b>"Lokasi Saya"</b> di bawah layar (atau ikon <i
-                            class="fas fa-map-marker-alt"></i> di kiri atas) untuk mengunci posisi Anda saat mendaki.
+                        <b>1. Pelacakan GPS & Getar Otomatis:</b><br>
+                        Tekan <b>"Lokasi Saya"</b> di bawah layar untuk mengunci GPS. Layar HP otomatis terjaga tetap
+                        menyala dan HP akan bergetar jika Anda keluar jalur atau tiba di Pos.
                     </div>
                 </div>
                 <div class="guide-step-item">
                     <div class="guide-step-icon"><i class="fas fa-map-signs"></i></div>
                     <div>
-                        <b>2. Informasi Pos & Legenda Layer:</b><br>
-                        Ketuk titik kuning <b>Pos 1–4</b> di peta atau tekan <b>"Buka ▲"</b> pada panel bawah untuk
-                        melihat jarak & ketinggian pos. Gunakan ikon layer di kanan atas untuk mengatur tampilan peta.
+                        <b>2. Geser Panel Bawah (Swipe) & Mode Naik/Turun:</b><br>
+                        Geser (*swipe*) panel bawah ke atas untuk melihat daftar <b>Pos 1–4</b>, mengubah <b>Arah Naik /
+                            Turun</b>, serta melihat grafik tanjakan.
                     </div>
                 </div>
                 <div class="guide-step-item">
-                    <div class="guide-step-icon"><i class="fas fa-wifi"></i></div>
+                    <div class="guide-step-icon"><i class="fas fa-exclamation-triangle"></i></div>
                     <div>
-                        <b>3. Tetap Berfungsi Saat Offline:</b><br>
-                        Setelah halaman ini terbuka, peta jalur dan pos tersimpan otomatis di HP Anda sehingga tetap
-                        dapat digunakan di area tanpa sinyal.
+                        <b>3. Batas Aman Pendakian (Pos 4 - 1.425 mdpl) & Offline:</b><br>
+                        Peta ini otomatis tersimpan untuk mode tanpa sinyal. Demi keselamatan di lereng Gunung Merapi,
+                        <b>dilarang melewati batas akhir Pos 4</b>.
                     </div>
                 </div>
             </div>
+            <!-- Bagikan Peta & QR Code (Ringkas / Collapsible agar UI Tetap Simpel) -->
+            <details class="qr-share-details" id="qrShareDetails">
+                <summary>
+                    <span>🔳 Bagikan Peta / Tampilkan QR Code</span>
+                    <span style="font-size:10px; color:#2563eb;">Buka ▾</span>
+                </summary>
+                <div style="margin-top:10px; text-align:center;">
+                    <div id="qrCodeContainer"
+                        style="display:inline-flex; align-items:center; justify-content:center; background:#ffffff; padding:8px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:8px;">
+                        <canvas id="qrCanvas" width="136" height="136" style="display:none;"></canvas>
+                        <img id="qrImageFallback" alt="QR Code Peta Kalitalang" width="136" height="136"
+                            style="display:block; border-radius:6px;">
+                    </div>
+                    <div style="font-size:11px; color:#475569; margin-bottom:8px;">
+                        Scan QR di atas dari HP rekan rombongan atau bagikan tautan peta:
+                    </div>
+                    <button type="button" onclick="shareMapUrl()"
+                        style="width:100%; background:#0f172a; color:#ffffff; border:none; padding:9px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">
+                        📤 Bagikan Link Peta ke Teman
+                    </button>
+                </div>
+            </details>
+            <!-- Tombol Install Aplikasi PWA di HP (Muncul Otomatis Jika Browser Mendukung) -->
+            <button type="button" id="btnPwaInstall" onclick="installPwaApp()"
+                style="display:none; width:100%; margin-bottom:8px; background:#ecfdf5; color:#047857; border:1px solid #6ee7b7; padding:10px; border-radius:12px; font-weight:800; cursor:pointer; font-size:12.5px;">
+                📲 Pasang Aplikasi Peta di Layar Utama HP
+            </button>
             <button onclick="closeInfoModal()"
                 style="width: 100%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; border: none; padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 13.5px; box-shadow: 0 6px 16px rgba(37,99,235,0.3);">
                 Mengerti & Mulai Jelajahi Peta
@@ -1301,10 +1546,15 @@
                 <button onclick="closeSosModal()"
                     style="background:#f1f5f9; border:none; border-radius:8px; width:28px; height:28px; font-weight:bold; cursor:pointer;">✕</button>
             </div>
+            <!-- Peringatan Otomatis Jika Baterai HP Lemah (< 20%) -->
+            <div id="sosLowBatteryAlert"
+                style="display:none; background:#fef3c7; border:1px solid #fde68a; border-radius:10px; padding:8px 11px; font-size:11.5px; color:#92400e; font-weight:700; margin-bottom:10px;">
+                🪫 Baterai HP Anda rendah! Segera bagikan koordinat lokasi Anda ke rekan rombongan sekarang.
+            </div>
             <div
-                style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:10px 12px; font-size:12px; color:#881337; margin-bottom:12px; line-height:1.5;">
+                style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:10px 12px; font-size:12px; color:#881337; margin-bottom:10px; line-height:1.5;">
                 Gunakan koordinat di bawah ini untuk membagikan posisi terkini Anda kepada petugas Ekowisata Kalitalang
-                atau rekan rombongan.
+                atau rekan rombongan. <b>Batas aman pendakian adalah Pos 4 (1.425 mdpl).</b>
             </div>
             <div
                 style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; font-size:12.5px; color:#0f172a; line-height:1.75; margin-bottom:12px;">
@@ -1312,6 +1562,7 @@
                 <div><b>Ketinggian:</b> <span id="sosAltText">-- mdpl</span></div>
                 <div><b>Pos Terdekat:</b> <span id="sosNearestPosText">--</span></div>
                 <div><b>Status Jalur:</b> <span id="sosTrailStatusText">--</span></div>
+                <div><b>Baterai HP:</b> <span id="sosBatteryText">Memeriksa...</span></div>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
                 <button type="button" onclick="shareSosWhatsApp()"
@@ -1608,6 +1859,9 @@
                         <td colspan="2">' + (feature.properties['icon'] !== null ? autolinker.link(String(feature.properties['icon']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
+            var safetyBannerHtml = meta.order === 5
+                ? '<div class="pos4-safety-note">🌋 <b>Batas Akhir Jalur Resmi (1.425 mdpl):</b> Demi keselamatan dari potensi bahaya Gunung Merapi, wisatawan dilarang melewati batas Pos 4.</div>'
+                : '';
             var popupContent = '<div class="popup-tourist-card">' +
                 '<div class="popup-pos-header">' +
                 '<div class="popup-pos-title">' +
@@ -1622,6 +1876,7 @@
                 '<div class="popup-metric-item"><span class="popup-metric-label">Kenaikan Elevasi</span><span class="popup-metric-val">+' + meta.gain + ' meter</span></div>' +
                 '<div class="popup-metric-item"><span class="popup-metric-label">Jarak dari Anda</span><span class="popup-metric-val pos-live-user-dist" data-lat="' + coords[1] + '" data-lng="' + coords[0] + '">Cek GPS...</span></div>' +
                 '</div>' +
+                safetyBannerHtml +
                 '<details class="popup-raw-details"><summary>📋 Detail Koordinat & Data Asli</summary>' + rawTable + '</details>' +
                 '</div>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -1694,20 +1949,26 @@
             collapsed: false,
         });
         lay.addTo(map);
-        // Header legenda: judul + tombol panah dalam satu baris
+        // Header legenda & perbaikan klik tombol Layer di semua device (HP & Desktop)
         (function () {
             var container = lay.getContainer();
+            L.DomEvent.disableClickPropagation(container);
+            L.DomEvent.disableScrollPropagation(container);
             var header = L.DomUtil.create('div', 'legend-header');
             header.innerHTML =
                 '<span class="legend-title">📋 LEGENDA</span>' +
                 '<button type="button" class="legend-close" aria-label="Tutup legenda">&raquo;</button>';
             container.insertBefore(header, container.firstChild);
             L.DomEvent.disableClickPropagation(header);
-            header.querySelector('.legend-close').addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
+            var closeBtn = header.querySelector('.legend-close');
+            function closeLegendPanel(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
                 container.classList.remove('leaflet-control-layers-expanded');
-            });
+            }
+            closeBtn.addEventListener('click', closeLegendPanel);
         })();
         document.addEventListener("DOMContentLoaded", function () {
             function newLayersListHeight() {
@@ -1725,15 +1986,27 @@
             var controlLayersElement = document.querySelector('.leaflet-control-layers');
             var toggleLayerControl = document.querySelector('.leaflet-control-layers-toggle');
             if (toggleLayerControl && controlLayersElement) {
-                toggleLayerControl.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    controlLayersElement.classList.toggle('leaflet-control-layers-expanded');
+                toggleLayerControl.setAttribute('title', 'Buka Legenda & Layer Peta');
+                // Pastikan klik/sentuh pada tombol Layer SELALU membuka panel (tidak bentrok dengan handler bawaan Leaflet)
+                var openLegendHandler = function (e) {
+                    if (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                    controlLayersElement.classList.add('leaflet-control-layers-expanded');
                     newLayersListHeight();
-                });
+                };
+                toggleLayerControl.addEventListener('click', openLegendHandler);
             }
             if (controlLayersElement) {
                 controlLayersElement.addEventListener('click', function (event) {
+                    // Jika kontainer yang sedang tertutup diketuk langsung, buka legenda
+                    if (!controlLayersElement.classList.contains('leaflet-control-layers-expanded') &&
+                        !event.target.closest('.legend-close')) {
+                        controlLayersElement.classList.add('leaflet-control-layers-expanded');
+                        newLayersListHeight();
+                        return;
+                    }
                     var toggleLayerHeaderPointer = event.target.closest('.leaflet-layerstree-header-pointer span');
                     if (toggleLayerHeaderPointer) {
                         newLayersListHeight();
@@ -1743,6 +2016,30 @@
             // Pada layar mobile (< 768px), legenda otomatis tertutup saat awal agar peta bersih & lega
             if (window.innerWidth < 768 && controlLayersElement) {
                 controlLayersElement.classList.remove('leaflet-control-layers-expanded');
+            }
+
+            // Tutup legenda otomatis saat peta diketuk di layar HP
+            map.on('click', function () {
+                if (window.innerWidth < 768 && controlLayersElement) {
+                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
+                }
+            });
+
+            // Penyesuaian otomatis posisi tombol Zoom & GPS tepat di bawah Header Card pada semua ukuran layar
+            function syncLeftControlsOffset() {
+                var headerEl = document.querySelector('.header-card');
+                var topLeftEl = document.querySelector('.leaflet-top.leaflet-left');
+                if (headerEl && topLeftEl) {
+                    var rect = headerEl.getBoundingClientRect();
+                    topLeftEl.style.setProperty('top', Math.round(rect.bottom + 8) + 'px', 'important');
+                }
+            }
+            syncLeftControlsOffset();
+            window.addEventListener('resize', syncLeftControlsOffset);
+            if (typeof ResizeObserver !== 'undefined') {
+                var ro = new ResizeObserver(syncLeftControlsOffset);
+                var hc = document.querySelector('.header-card');
+                if (hc) ro.observe(hc);
             }
         });
         setBounds();
@@ -1778,9 +2075,59 @@
     <!-- Registrasi Service Worker & Kontrol Info -->
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js')
-                .then(function () { console.log('ServiceWorker Aktif'); })
+            // Jika pengguna me-refresh halaman saat online, bersihkan cache versi lama secara otomatis
+            var navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+            var isReload = (navEntries.length > 0 && navEntries[0].type === 'reload') ||
+                           (window.performance && performance.navigation && performance.navigation.type === 1);
+
+            if (isReload && navigator.onLine && 'caches' in window) {
+                caches.keys().then(function (keys) {
+                    keys.forEach(function (k) {
+                        if (k !== 'peta-kalitalang-v9') {
+                            caches.delete(k);
+                        }
+                    });
+                });
+            }
+
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+                .then(function (reg) {
+                    console.log('ServiceWorker Aktif');
+                    if (navigator.onLine) {
+                        reg.update();
+                    }
+                    if (reg.waiting) {
+                        reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                    }
+                    reg.addEventListener('updatefound', function () {
+                        var newWorker = reg.installing;
+                        if (newWorker) {
+                            newWorker.addEventListener('statechange', function () {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    newWorker.postMessage({ type: 'SKIP_WAITING' });
+                                }
+                            });
+                        }
+                    });
+                    if (isReload && navigator.onLine && navigator.serviceWorker.controller) {
+                        navigator.serviceWorker.controller.postMessage({ type: 'FORCE_REFRESH_CACHE' });
+                    }
+                })
                 .catch(function (err) { console.log('ServiceWorker Gagal:', err); });
+
+            var refreshingSw = false;
+            function triggerSingleReload() {
+                if (!refreshingSw) {
+                    refreshingSw = true;
+                    window.location.reload();
+                }
+            }
+            navigator.serviceWorker.addEventListener('controllerchange', triggerSingleReload);
+            navigator.serviceWorker.addEventListener('message', function (event) {
+                if (event.data && event.data.type === 'CACHE_UPDATED_RELOAD') {
+                    triggerSingleReload();
+                }
+            });
         }
         function openInfoModal() {
             document.getElementById('infoModal').style.display = 'flex';
@@ -1788,6 +2135,13 @@
         function closeInfoModal() {
             document.getElementById('infoModal').style.display = 'none';
         }
+        // Tutup modal saat area gelap (backdrop) diklik
+        document.getElementById('infoModal').addEventListener('click', function (e) {
+            if (e.target === this) closeInfoModal();
+        });
+        document.getElementById('sosModal').addEventListener('click', function (e) {
+            if (e.target === this) closeSosModal();
+        });
         var infoControl = L.control({ position: 'topright' });
         infoControl.onAdd = function (map) {
             var div = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
@@ -2024,12 +2378,80 @@
             svg.onpointermove = function (e) { if (e.buttons > 0 || e.pointerType === 'touch') handleScrub(e.clientX); };
         }
         renderElevationProfile(null);
-        // Pelacakan GPS Real-Time (#btn-locate)
+        // Pelacakan GPS Real-Time (#btn-locate), Getar Otomatis (Haptic), Wake Lock & Mode Naik/Turun
         var userMarker = null;
         var accuracyCircle = null;
         var lastUserLatLng = null;
         var lastNearestTrailVertex = null;
         var isContinuousTracking = false;
+        var offTrailDismissed = false;
+        var wasOffTrail = false;
+        var arrivedPosMemory = {};
+        var trekDirectionMode = 'ascent'; // 'ascent' (Naik ke Pos 4) atau 'descent' (Turun ke Parkiran)
+        var wakeLockSentinel = null;
+        var offTrailGuideLine = L.polyline([], {
+            color: '#ef4444',
+            weight: 3.5,
+            dashArray: '7, 7',
+            opacity: 0.92
+        });
+
+        // Fungsi Getar Otomatis (Haptic Vibration) Saat Keluar Jalur / Tiba di Pos
+        function triggerHaptic(pattern) {
+            try {
+                if (navigator.vibrate) {
+                    navigator.vibrate(pattern);
+                }
+            } catch (e) { }
+        }
+
+        // Fungsi Keep Screen Awake (Mencegah Layar HP Mati Saat Navigasi Aktif)
+        function syncScreenWakeLock() {
+            var shouldKeepAwake = isContinuousTracking || (typeof trekSession !== 'undefined' && trekSession.active);
+            if (shouldKeepAwake && 'wakeLock' in navigator && navigator.wakeLock) {
+                if (!wakeLockSentinel) {
+                    navigator.wakeLock.request('screen').then(function (sentinel) {
+                        wakeLockSentinel = sentinel;
+                        wakeLockSentinel.addEventListener('release', function () {
+                            wakeLockSentinel = null;
+                        });
+                    }).catch(function () { });
+                }
+            } else if (!shouldKeepAwake && wakeLockSentinel) {
+                wakeLockSentinel.release().catch(function () { });
+                wakeLockSentinel = null;
+            }
+        }
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') {
+                syncScreenWakeLock();
+            }
+        });
+
+        // Saklar Mode Arah Naik (Parkiran -> Pos 4) vs Arah Turun (Pos 4 -> Parkiran)
+        window.toggleTrekDirection = function () {
+            trekDirectionMode = (trekDirectionMode === 'ascent') ? 'descent' : 'ascent';
+            arrivedPosMemory = {};
+            var btn = document.getElementById('btnDirectionMode');
+            var lbl = document.getElementById('directionModeLabel');
+            var leftLbl = document.getElementById('progressLabelLeft');
+            var boxLbl = document.getElementById('targetPosBoxLabel');
+            if (trekDirectionMode === 'descent') {
+                if (btn) btn.classList.add('descent');
+                if (lbl) lbl.textContent = '⬇️ Arah Turun';
+                if (leftLbl) leftLbl.textContent = '🏁 Pos 4 → Parkiran';
+                if (boxLbl) boxLbl.textContent = 'Pos Turun';
+            } else {
+                if (btn) btn.classList.remove('descent');
+                if (lbl) lbl.textContent = '⬆️ Arah Naik';
+                if (leftLbl) leftLbl.textContent = '📍 Parkiran → Pos 4';
+                if (boxLbl) boxLbl.textContent = 'Pos Berikut';
+            }
+            if (lastUserLatLng) {
+                updateNavigationMetrics(lastUserLatLng, null);
+            }
+        };
+
         document.getElementById('btn-locate').addEventListener('click', function () {
             if (typeof map !== 'undefined') {
                 isContinuousTracking = !isContinuousTracking;
@@ -2044,6 +2466,7 @@
                     txt.textContent = 'Lokasi Saya';
                     map.stopLocate();
                 }
+                syncScreenWakeLock();
             }
         });
         function findNearestPointOnTrail(lat, lng) {
@@ -2068,6 +2491,113 @@
                 el.textContent = (d >= 1000 ? (d / 1000).toFixed(2) + ' km' : d + ' m');
             }
         }
+        function updateNavigationMetrics(latlng, accuracyMeters, altitudeMeters) {
+            var snap = findNearestPointOnTrail(latlng.lat, latlng.lng);
+            lastNearestTrailVertex = snap.vertex;
+            var offTrailDist = Math.round(snap.distanceToTrail);
+            var currentDistAlong = snap.vertex.dist;
+            var currentAlt = altitudeMeters ? Math.round(altitudeMeters) : Math.round(snap.vertex.alt);
+            document.getElementById('statAltitude').textContent = currentAlt.toLocaleString('id-ID');
+            if (typeof accuracyMeters === 'number') {
+                document.getElementById('statAccuracy').textContent = '±' + Math.round(accuracyMeters);
+            }
+
+            // Perhitungan Progres & Target Pos Berdasarkan Mode Naik atau Mode Turun
+            var pct = 0;
+            var nearestCp = checkpoints[0];
+            var minCpDist = Infinity;
+            var nextCp = checkpoints[checkpoints.length - 1];
+
+            for (var i = 0; i < checkpoints.length; i++) {
+                var dCp = calcHaversine(latlng.lat, latlng.lng, checkpoints[i].lat, checkpoints[i].lng);
+                if (dCp < minCpDist) {
+                    minCpDist = dCp;
+                    nearestCp = checkpoints[i];
+                }
+            }
+
+            if (trekDirectionMode === 'descent') {
+                var distDescended = Math.max(0, totalRouteDistance - currentDistAlong);
+                pct = Math.min(100, Math.max(0, Math.round((distDescended / totalRouteDistance) * 100)));
+                document.getElementById('routeProgressBar').style.width = pct + '%';
+                document.getElementById('progressPercentText').textContent = 'Turun: ' + pct + '% (' + Math.round(currentDistAlong) + ' m tersisa)';
+                nextCp = checkpoints[0]; // Default kembali ke Parkiran
+                for (var j = checkpoints.length - 1; j >= 0; j--) {
+                    if (checkpoints[j].distFromStart < currentDistAlong - 25) {
+                        nextCp = checkpoints[j];
+                        break;
+                    }
+                }
+            } else {
+                pct = Math.min(100, Math.max(0, Math.round((currentDistAlong / totalRouteDistance) * 100)));
+                document.getElementById('routeProgressBar').style.width = pct + '%';
+                document.getElementById('progressPercentText').textContent = 'Progres: ' + pct + '% (' + Math.round(currentDistAlong) + ' m)';
+                nextCp = checkpoints[checkpoints.length - 1];
+                for (var k = 0; k < checkpoints.length; k++) {
+                    if (checkpoints[k].distFromStart > currentDistAlong + 25) {
+                        nextCp = checkpoints[k];
+                        break;
+                    }
+                }
+            }
+
+            var distToNext = Math.round(calcHaversine(latlng.lat, latlng.lng, nextCp.lat, nextCp.lng));
+            var speedFactor = trekDirectionMode === 'descent' ? 55 : 45; // Turun sedikit lebih cepat (~55m/menit)
+            var etaNextMin = Math.max(1, Math.round(distToNext / speedFactor));
+            document.getElementById('statDistNext').textContent = distToNext;
+            document.getElementById('nearestPosStatus').textContent = 'Dekat: ' + nearestCp.name + ' (' + Math.round(minCpDist) + 'm)';
+
+            // Notifikasi Getar & Status Saat Tiba di Pos (Radius <= 22m)
+            if (minCpDist <= 22) {
+                if (!arrivedPosMemory[nearestCp.name]) {
+                    arrivedPosMemory[nearestCp.name] = true;
+                    triggerHaptic([120, 80, 180]);
+                }
+                if (nearestCp.order === 5) {
+                    document.getElementById('sheetHeadline').textContent = '🌋 Pos 4 (Batas Aman Merapi)';
+                    document.getElementById('sheetSubHeadline').textContent = '1.425 mdpl • Akhir Jalur';
+                } else {
+                    document.getElementById('sheetHeadline').textContent = '✅ Tiba di ' + nearestCp.name;
+                    document.getElementById('sheetSubHeadline').textContent = nearestCp.alt + ' mdpl';
+                }
+            } else {
+                var prefixArrow = trekDirectionMode === 'descent' ? '⬇️ Menuju ' : '📍 Menuju ';
+                document.getElementById('sheetHeadline').textContent = prefixArrow + nextCp.name;
+                document.getElementById('sheetSubHeadline').textContent = distToNext + ' m (~' + etaNextMin + ' mnt)';
+            }
+
+            // Deteksi Keluar Jalur (> 35m) + Getar Otomatis
+            var banner = document.getElementById('offTrailBanner');
+            if (offTrailDist <= 35) {
+                wasOffTrail = false;
+                offTrailDismissed = false;
+                banner.style.display = 'none';
+                if (map.hasLayer(offTrailGuideLine)) {
+                    map.removeLayer(offTrailGuideLine);
+                }
+            } else if (offTrailDist > 35 && offTrailDist < 5000) {
+                if (!wasOffTrail) {
+                    wasOffTrail = true;
+                    triggerHaptic([220, 100, 220]);
+                }
+                if (map.hasLayer(offTrailGuideLine)) {
+                    offTrailGuideLine.setLatLngs([
+                        [latlng.lat, latlng.lng],
+                        [snap.vertex.lat, snap.vertex.lng]
+                    ]);
+                }
+                if (!offTrailDismissed) {
+                    banner.style.display = 'flex';
+                    document.getElementById('offTrailText').textContent = 'Berjarak ' + offTrailDist + ' m dari jalur resmi Kalitalang.';
+                }
+            } else {
+                banner.style.display = 'none';
+            }
+
+            renderPosListUI(latlng);
+            renderElevationProfile(currentDistAlong);
+        }
+
         if (typeof map !== 'undefined') {
             map.on('locationfound', function (e) {
                 lastUserLatLng = e.latlng;
@@ -2084,73 +2614,55 @@
                         weight: 1.5
                     }).addTo(map);
                 }
-                var snap = findNearestPointOnTrail(e.latlng.lat, e.latlng.lng);
-                lastNearestTrailVertex = snap.vertex;
-                var offTrailDist = Math.round(snap.distanceToTrail);
-                var currentDistAlong = snap.vertex.dist;
-                var currentAlt = e.altitude ? Math.round(e.altitude) : Math.round(snap.vertex.alt);
-                document.getElementById('statAltitude').textContent = currentAlt.toLocaleString('id-ID');
-                document.getElementById('statAccuracy').textContent = '±' + Math.round(e.accuracy);
-                var pct = Math.min(100, Math.max(0, Math.round((currentDistAlong / totalRouteDistance) * 100)));
-                document.getElementById('routeProgressBar').style.width = pct + '%';
-                document.getElementById('progressPercentText').textContent = 'Progres: ' + pct + '% (' + Math.round(currentDistAlong) + ' m)';
-                var nearestCp = checkpoints[0];
-                var minCpDist = Infinity;
-                var nextCp = checkpoints[checkpoints.length - 1];
-                for (var i = 0; i < checkpoints.length; i++) {
-                    var dCp = calcHaversine(e.latlng.lat, e.latlng.lng, checkpoints[i].lat, checkpoints[i].lng);
-                    if (dCp < minCpDist) {
-                        minCpDist = dCp;
-                        nearestCp = checkpoints[i];
-                    }
-                    if (checkpoints[i].distFromStart > currentDistAlong + 25) {
-                        nextCp = checkpoints[i];
-                        break;
-                    }
-                }
-                var distToNext = Math.round(calcHaversine(e.latlng.lat, e.latlng.lng, nextCp.lat, nextCp.lng));
-                var etaNextMin = Math.max(1, Math.round(distToNext / 45));
-                document.getElementById('statDistNext').textContent = distToNext;
-                document.getElementById('nearestPosStatus').textContent = 'Dekat: ' + nearestCp.name + ' (' + Math.round(minCpDist) + 'm)';
-                document.getElementById('sheetHeadline').textContent = '📍 Menuju ' + nextCp.name;
-                document.getElementById('sheetSubHeadline').textContent = distToNext + ' m (~' + etaNextMin + ' mnt)';
-                var banner = document.getElementById('offTrailBanner');
-                if (offTrailDist > 35 && offTrailDist < 5000) {
-                    banner.style.display = 'flex';
-                    document.getElementById('offTrailText').textContent = 'Anda berjarak ' + offTrailDist + ' meter dari jalur resmi Kalitalang.';
-                } else {
-                    banner.style.display = 'none';
-                }
+                updateNavigationMetrics(e.latlng, e.accuracy, e.altitude);
                 if (trekSession.active) {
                     addBreadcrumbPoint(e.latlng);
                 }
-                renderPosListUI(e.latlng);
-                renderElevationProfile(currentDistAlong);
             });
             map.on('locationerror', function (e) {
                 var btn = document.getElementById('btn-locate');
                 btn.classList.remove('tracking-active');
                 document.getElementById('locateBtnText').textContent = 'Lokasi Saya';
                 isContinuousTracking = false;
+                syncScreenWakeLock();
                 alert("Gagal mengakses GPS: " + e.message + "\nPastikan izin Lokasi (GPS) pada perangkat Anda sudah aktif.");
             });
         }
+        window.dismissOffTrailAlert = function () {
+            offTrailDismissed = true;
+            var banner = document.getElementById('offTrailBanner');
+            if (banner) banner.style.display = 'none';
+        };
         window.focusNearestTrailPoint = function () {
+            // Sembunyikan popup peringatan secara otomatis setelah diarahkan
+            offTrailDismissed = true;
+            var banner = document.getElementById('offTrailBanner');
+            if (banner) banner.style.display = 'none';
             if (lastNearestTrailVertex && lastUserLatLng) {
+                offTrailGuideLine.setLatLngs([
+                    [lastUserLatLng.lat, lastUserLatLng.lng],
+                    [lastNearestTrailVertex.lat, lastNearestTrailVertex.lng]
+                ]);
+                if (!map.hasLayer(offTrailGuideLine)) {
+                    offTrailGuideLine.addTo(map);
+                }
                 map.fitBounds([
                     [lastUserLatLng.lat, lastUserLatLng.lng],
                     [lastNearestTrailVertex.lat, lastNearestTrailVertex.lng]
-                ], { padding: [50, 50], maxZoom: 18 });
+                ], { padding: [70, 70], maxZoom: 18 });
             }
         };
         window.resetFullRouteView = function () {
             map.fitBounds(layer_JalurTracking_2.getBounds(), { padding: [45, 45] });
         };
-        // Kontrol Buka / Tutup Bottom Sheet
+        // Kontrol Buka / Tutup Bottom Sheet + Gesture Swipe Ke Atas & Bawah
         function setSheetMinimized(isMin) {
             var sheet = document.getElementById('touristSheet');
             var txt = document.getElementById('sheetToggleText');
             var arr = document.getElementById('sheetToggleArrow');
+            if (!sheet) return;
+            sheet.classList.remove('dragging');
+            sheet.style.maxHeight = '';
             if (isMin) {
                 sheet.classList.add('minimized');
                 if (txt) txt.textContent = 'Buka';
@@ -2165,6 +2677,133 @@
             var sheet = document.getElementById('touristSheet');
             setSheetMinimized(!sheet.classList.contains('minimized'));
         };
+        // Inisialisasi Gesture Swipe (Sentuh & Geser ke Atas / Bawah) pada Bottom Sheet
+        (function initBottomSheetSwipe() {
+            var sheet = document.getElementById('touristSheet');
+            var header = document.getElementById('touristSheetHeader');
+            var tabs = sheet ? sheet.querySelector('.sheet-tabs') : null;
+            var body = sheet ? sheet.querySelector('.sheet-body') : null;
+            if (!sheet || !header) return;
+
+            var startY = 0;
+            var currentY = 0;
+            var startHeight = 54;
+            var isTouchingSheet = false;
+            var hasDragged = false;
+            var MIN_H = 54;
+            var MAX_H = 360;
+
+            function canStartDrag(target) {
+                if (sheet.classList.contains('minimized')) return true;
+                if (header.contains(target) || (tabs && tabs.contains(target))) return true;
+                if (target.closest && target.closest('#elevationSvg')) return false;
+                if (body && body.contains(target) && body.scrollTop <= 2) return true;
+                return false;
+            }
+
+            sheet.addEventListener('touchstart', function (e) {
+                if (!e.touches || e.touches.length !== 1) return;
+                if (!canStartDrag(e.target)) return;
+                startY = e.touches[0].clientY;
+                currentY = startY;
+                startHeight = sheet.getBoundingClientRect().height;
+                isTouchingSheet = true;
+                hasDragged = false;
+            }, { passive: true });
+
+            sheet.addEventListener('touchmove', function (e) {
+                if (!isTouchingSheet || !e.touches || e.touches.length !== 1) return;
+                currentY = e.touches[0].clientY;
+                var deltaY = currentY - startY;
+
+                if (!sheet.classList.contains('minimized') &&
+                    body && body.contains(e.target) &&
+                    !header.contains(e.target) &&
+                    deltaY < 0) {
+                    isTouchingSheet = false;
+                    sheet.classList.remove('dragging');
+                    sheet.style.maxHeight = '';
+                    return;
+                }
+
+                if (Math.abs(deltaY) > 6) {
+                    hasDragged = true;
+                    sheet.classList.add('dragging');
+                    var newH = Math.max(MIN_H, Math.min(MAX_H, startHeight - deltaY));
+                    sheet.style.maxHeight = newH + 'px';
+                    if (e.cancelable && (header.contains(e.target) || sheet.classList.contains('minimized') || deltaY > 0)) {
+                        e.preventDefault();
+                    }
+                }
+            }, { passive: false });
+
+            function finishTouchGesture() {
+                if (!isTouchingSheet) return;
+                isTouchingSheet = false;
+                if (!hasDragged) return;
+                var deltaY = currentY - startY;
+                var wasMinimized = sheet.classList.contains('minimized');
+                if (wasMinimized) {
+                    if (deltaY < -22) {
+                        setSheetMinimized(false);
+                    } else {
+                        setSheetMinimized(true);
+                    }
+                } else {
+                    if (deltaY > 28) {
+                        setSheetMinimized(true);
+                    } else {
+                        setSheetMinimized(false);
+                    }
+                }
+                setTimeout(function () { hasDragged = false; }, 50);
+            }
+
+            sheet.addEventListener('touchend', finishTouchGesture, { passive: true });
+            sheet.addEventListener('touchcancel', finishTouchGesture, { passive: true });
+
+            var isMouseDown = false;
+            header.addEventListener('mousedown', function (e) {
+                isMouseDown = true;
+                hasDragged = false;
+                startY = e.clientY;
+                currentY = startY;
+                startHeight = sheet.getBoundingClientRect().height;
+            });
+            window.addEventListener('mousemove', function (e) {
+                if (!isMouseDown) return;
+                currentY = e.clientY;
+                var deltaY = currentY - startY;
+                if (Math.abs(deltaY) > 6) {
+                    hasDragged = true;
+                    sheet.classList.add('dragging');
+                    var newH = Math.max(MIN_H, Math.min(MAX_H, startHeight - deltaY));
+                    sheet.style.maxHeight = newH + 'px';
+                }
+            });
+            window.addEventListener('mouseup', function () {
+                if (!isMouseDown) return;
+                isMouseDown = false;
+                if (hasDragged) {
+                    var deltaY = currentY - startY;
+                    if (sheet.classList.contains('minimized')) {
+                        setSheetMinimized(!(deltaY < -22));
+                    } else {
+                        setSheetMinimized(deltaY > 28);
+                    }
+                    setTimeout(function () { hasDragged = false; }, 50);
+                }
+            });
+
+            header.addEventListener('click', function (e) {
+                if (hasDragged) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                }
+                toggleTouristSheet();
+            });
+        })();
         window.switchSheetTab = function (tabName, btnEl) {
             setSheetMinimized(false);
             var btns = document.querySelectorAll('.sheet-tab-btn');
@@ -2175,7 +2814,7 @@
             var target = document.getElementById('tab-' + tabName);
             if (target) target.classList.add('active');
         };
-        // Perekam Sesi Trekking (Stopwatch + Breadcrumb)
+        // Perekam Sesi Trekking (Stopwatch + Breadcrumb + Ekspor GPX)
         var trekSession = {
             active: false,
             elapsedSec: 0,
@@ -2243,6 +2882,7 @@
                 icon.className = 'fas fa-play';
                 clearInterval(trekSession.timerId);
             }
+            syncScreenWakeLock();
         };
         window.resetTrekSession = function () {
             clearInterval(trekSession.timerId);
@@ -2255,6 +2895,50 @@
             document.getElementById('btnStartTrek').classList.remove('recording');
             document.getElementById('trekBtnLabel').textContent = 'Mulai Timer';
             document.getElementById('trekPlayIcon').className = 'fas fa-play';
+            syncScreenWakeLock();
+        };
+        // Fitur Ekspor Rekaman Jejak ke File .GPX
+        window.exportTrekGPX = function () {
+            var pts = trekSession.coords.slice();
+            if (pts.length === 0 && lastUserLatLng) {
+                pts.push([lastUserLatLng.lat, lastUserLatLng.lng]);
+            }
+            if (pts.length === 0) {
+                alert('Belum ada titik GPS yang terekam.\nTekan "Lokasi Saya" atau "Mulai Timer" terlebih dahulu saat berjalan.');
+                return;
+            }
+            var nowIso = new Date().toISOString();
+            var trkptsXml = '';
+            for (var i = 0; i < pts.length; i++) {
+                var lat = pts[i][0];
+                var lng = pts[i][1];
+                var snap = findNearestPointOnTrail(lat, lng);
+                var ele = Math.round(snap.vertex.alt);
+                trkptsXml += '      <trkpt lat="' + lat.toFixed(6) + '" lon="' + lng.toFixed(6) + '"><ele>' + ele + '</ele></trkpt>\n';
+            }
+            var gpxContent =
+                '<?xml version="1.0" encoding="UTF-8"?>\n' +
+                '<gpx version="1.1" creator="WebGIS Trekking Kalitalang - UNNES" xmlns="http://www.topografix.com/GPX/1/1">\n' +
+                '  <metadata>\n' +
+                '    <name>Jejak Trekking Ekowisata Kalitalang</name>\n' +
+                '    <time>' + nowIso + '</time>\n' +
+                '  </metadata>\n' +
+                '  <trk>\n' +
+                '    <name>Jalur Kalitalang (' + pts.length + ' titik)</name>\n' +
+                '    <trkseg>\n' +
+                trkptsXml +
+                '    </trkseg>\n' +
+                '  </trk>\n' +
+                '</gpx>';
+            var blob = new Blob([gpxContent], { type: 'application/gpx+xml' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'jejak-kalitalang-' + nowIso.slice(0, 10) + '.gpx';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
         };
         // Kompas / Orientasi Perangkat
         var compassActive = false;
@@ -2307,19 +2991,112 @@
                 './data/JalurTracking_2.js',
                 './data/PosTracking_3.js',
                 './legend/logo-berdampak.png',
+                './legend/logo-diktisaintek.webp',
+                './legend/logo-risbang.webp',
                 './legend/logo-bima.png',
                 './legend/logo-unnes.png',
                 './legend/logo-klaten.png'
             ];
             if ('caches' in window) {
-                caches.open('peta-kalitalang-v4').then(function (cache) {
-                    return Promise.allSettled(urlsToCache.map(function (u) { return cache.add(u); }));
+                caches.open('peta-kalitalang-v9').then(function (cache) {
+                    return Promise.allSettled(urlsToCache.map(function (u) {
+                        return fetch(new Request(u, { cache: 'no-store' })).then(function (res) {
+                            if (res && res.status === 200) return cache.put(u, res);
+                        });
+                    }));
                 }).then(function () {
                     label.textContent = '✓ Tersimpan';
                     setTimeout(function () { label.textContent = 'Offline'; }, 3000);
                 });
             } else {
                 label.textContent = '✓ Siap';
+            }
+        };
+        // Deteksi Status Baterai HP (Battery Status API) untuk Keamanan Wisatawan
+        var deviceBatteryInfo = { levelPct: null, charging: false };
+        (function initBatteryMonitor() {
+            if ('getBattery' in navigator && typeof navigator.getBattery === 'function') {
+                navigator.getBattery().then(function (bat) {
+                    function syncBat() {
+                        deviceBatteryInfo.levelPct = Math.round(bat.level * 100);
+                        deviceBatteryInfo.charging = !!bat.charging;
+                        var batEl = document.getElementById('sosBatteryText');
+                        var lowAlert = document.getElementById('sosLowBatteryAlert');
+                        if (batEl) {
+                            batEl.textContent = deviceBatteryInfo.levelPct + '%' + (deviceBatteryInfo.charging ? ' (⚡ Mengisi)' : '');
+                        }
+                        if (lowAlert) {
+                            lowAlert.style.display = (deviceBatteryInfo.levelPct <= 20 && !deviceBatteryInfo.charging) ? 'block' : 'none';
+                        }
+                    }
+                    syncBat();
+                    bat.addEventListener('levelchange', syncBat);
+                    bat.addEventListener('chargingchange', syncBat);
+                }).catch(function () { });
+            } else {
+                var batEl = document.getElementById('sosBatteryText');
+                if (batEl) batEl.textContent = 'Standar Perangkat';
+            }
+        })();
+        // Tombol Install Aplikasi PWA (One-Tap Install) & QR Code Bagikan Peta
+        var deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            var btnInstall = document.getElementById('btnPwaInstall');
+            if (btnInstall) btnInstall.style.display = 'block';
+        });
+        window.installPwaApp = function () {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            deferredInstallPrompt.userChoice.then(function () {
+                deferredInstallPrompt = null;
+                var btnInstall = document.getElementById('btnPwaInstall');
+                if (btnInstall) btnInstall.style.display = 'none';
+            });
+        };
+        (function initQrAndShare() {
+            var pageUrl = window.location.href.split('#')[0];
+            var qrImg = document.getElementById('qrImageFallback');
+            var qrCanvas = document.getElementById('qrCanvas');
+            if (qrImg) {
+                qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=' + encodeURIComponent(pageUrl);
+                qrImg.onerror = function () {
+                    // Fallback visual jika dibuka saat 100% offline
+                    qrImg.style.display = 'none';
+                    if (qrCanvas) {
+                        qrCanvas.style.display = 'block';
+                        var ctx = qrCanvas.getContext('2d');
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.fillRect(0, 0, 136, 136);
+                        ctx.strokeStyle = '#cbd5e1';
+                        ctx.strokeRect(2, 2, 132, 132);
+                        ctx.fillStyle = '#0f172a';
+                        ctx.font = 'bold 11px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Peta Kalitalang', 68, 56);
+                        ctx.font = '10px sans-serif';
+                        ctx.fillStyle = '#475569';
+                        ctx.fillText('Gunakan tombol Bagikan', 68, 76);
+                        ctx.fillText('di bawah saat offline', 68, 90);
+                    }
+                };
+            }
+        })();
+        window.shareMapUrl = function () {
+            var shareUrl = window.location.href.split('#')[0];
+            if (navigator.share) {
+                navigator.share({
+                    title: 'WebGIS Trekking Kalitalang',
+                    text: 'Peta Navigasi Jalur & Pos Wisatawan Ekowisata Kalitalang:',
+                    url: shareUrl
+                }).catch(function () { });
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(function () {
+                    alert('Link Peta Kalitalang berhasil disalin!');
+                });
+            } else {
+                prompt('Salin tautan peta berikut:', shareUrl);
             }
         };
         // Modal Darurat / SOS & Bagikan Lokasi ke WhatsApp
@@ -2343,8 +3120,11 @@
             document.getElementById('sosModal').style.display = 'none';
         };
         function buildSosMessage() {
+            var batLine = deviceBatteryInfo.levelPct !== null
+                ? '\nBaterai HP: ' + deviceBatteryInfo.levelPct + '%' + (deviceBatteryInfo.charging ? ' (Mengisi)' : '')
+                : '';
             if (!lastUserLatLng) {
-                return 'Lokasi Saya di Jalur Trekking Ekowisata Kalitalang (GPS belum terkunci). Peta: ' + window.location.href;
+                return 'Lokasi Saya di Jalur Trekking Ekowisata Kalitalang (GPS belum terkunci).' + batLine + '\nPeta: ' + window.location.href;
             }
             var lat = lastUserLatLng.lat.toFixed(6);
             var lng = lastUserLatLng.lng.toFixed(6);
@@ -2353,7 +3133,8 @@
             return '🆘 INFO LOKASI TREKKING KALITALANG\n' +
                 'Koordinat: ' + lat + ', ' + lng + '\n' +
                 'Ketinggian: ~' + alt + ' mdpl\n' +
-                'Posisi: ' + near + '\n' +
+                'Posisi: ' + near +
+                batLine + '\n' +
                 'Google Maps: https://maps.google.com/?q=' + lat + ',' + lng;
         }
         window.copySosCoordinates = function () {
