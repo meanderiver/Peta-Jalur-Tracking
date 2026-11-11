@@ -1553,11 +1553,11 @@
             </div>
             <div
                 style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:10px 12px; font-size:12px; color:#881337; margin-bottom:10px; line-height:1.5;">
-                Gunakan koordinat di bawah ini untuk membagikan posisi terkini Anda kepada petugas Ekowisata Kalitalang
-                atau rekan rombongan. <b>Batas aman pendakian adalah Pos 4 (1.425 mdpl).</b>
+                Hubungi Posko / Petugas Ekowisata Kalitalang di nomor <b>0851-1134-4302</b> untuk bantuan darurat atau evakuasi. <b>Batas aman pendakian adalah Pos 4 (1.425 mdpl).</b>
             </div>
             <div
                 style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; font-size:12.5px; color:#0f172a; line-height:1.75; margin-bottom:12px;">
+                <div><b>Kontak Darurat:</b> <span style="color:#dc2626; font-weight:800;">0851-1134-4302</span></div>
                 <div><b>Koordinat GPS:</b> <span id="sosCoordsText">Belum terkunci (Tekan "Lokasi Saya")</span></div>
                 <div><b>Ketinggian:</b> <span id="sosAltText">-- mdpl</span></div>
                 <div><b>Pos Terdekat:</b> <span id="sosNearestPosText">--</span></div>
@@ -1565,14 +1565,22 @@
                 <div><b>Baterai HP:</b> <span id="sosBatteryText">Memeriksa...</span></div>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
+                <a href="tel:085111344302"
+                    style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; background:#dc2626; color:#ffffff; text-decoration:none; padding:11px; border-radius:10px; font-weight:700; font-size:12.5px; text-align:center;">
+                    📞 Telepon Petugas (0851-1134-4302)
+                </a>
                 <button type="button" onclick="shareSosWhatsApp()"
-                    style="width:100%; background:#16a34a; color:#fff; border:none; padding:11px; border-radius:10px; font-weight:700; font-size:12.5px; cursor:pointer;">💬
-                    Bagikan Lokasi via WhatsApp</button>
+                    style="width:100%; background:#16a34a; color:#fff; border:none; padding:11px; border-radius:10px; font-weight:700; font-size:12.5px; cursor:pointer;">
+                    💬 Kirim WhatsApp ke Petugas (0851-1134-4302)
+                </button>
                 <button type="button" onclick="copySosCoordinates()"
-                    style="width:100%; background:#0f172a; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:700; font-size:12.5px; cursor:pointer;">📋
-                    Salin Teks Koordinat</button>
+                    style="width:100%; background:#0f172a; color:#fff; border:none; padding:10px; border-radius:10px; font-weight:700; font-size:12.5px; cursor:pointer;">
+                    📋 Salin Teks Koordinat
+                </button>
                 <button type="button" onclick="closeSosModal()"
-                    style="width:100%; background:#e2e8f0; color:#334155; border:none; padding:9px; border-radius:10px; font-weight:700; font-size:12px; cursor:pointer;">Tutup</button>
+                    style="width:100%; background:#e2e8f0; color:#334155; border:none; padding:9px; border-radius:10px; font-weight:700; font-size:12px; cursor:pointer;">
+                    Tutup
+                </button>
             </div>
         </div>
     </div>
@@ -3124,13 +3132,15 @@
                 ? '\nBaterai HP: ' + deviceBatteryInfo.levelPct + '%' + (deviceBatteryInfo.charging ? ' (Mengisi)' : '')
                 : '';
             if (!lastUserLatLng) {
-                return 'Lokasi Saya di Jalur Trekking Ekowisata Kalitalang (GPS belum terkunci).' + batLine + '\nPeta: ' + window.location.href;
+                return '🆘 PESAN DARURAT TREKKING KALITALANG\n' +
+                    'Halo Petugas Kalitalang (0851-1134-4302), saya membutuhkan bantuan darurat di jalur trekking Ekowisata Kalitalang (GPS belum terkunci).' + batLine + '\nPeta: ' + window.location.href;
             }
             var lat = lastUserLatLng.lat.toFixed(6);
             var lng = lastUserLatLng.lng.toFixed(6);
             var near = document.getElementById('nearestPosStatus').textContent;
             var alt = document.getElementById('statAltitude').textContent;
-            return '🆘 INFO LOKASI TREKKING KALITALANG\n' +
+            return '🆘 PESAN DARURAT TREKKING KALITALANG\n' +
+                'Halo Petugas Kalitalang, saya membutuhkan bantuan di jalur trekking.\n' +
                 'Koordinat: ' + lat + ', ' + lng + '\n' +
                 'Ketinggian: ~' + alt + ' mdpl\n' +
                 'Posisi: ' + near +
@@ -3141,15 +3151,15 @@
             var msg = buildSosMessage();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(msg).then(function () {
-                    alert('Koordinat dan info lokasi berhasil disalin!');
+                    alert('Koordinat dan info darurat berhasil disalin!');
                 });
             } else {
-                prompt('Salin teks koordinat berikut:', msg);
+                prompt('Salin teks darurat berikut:', msg);
             }
         };
         window.shareSosWhatsApp = function () {
             var msg = encodeURIComponent(buildSosMessage());
-            window.open('https://wa.me/?text=' + msg, '_blank');
+            window.open('https://wa.me/6285111344302?text=' + msg, '_blank');
         };
     </script>
 </body>

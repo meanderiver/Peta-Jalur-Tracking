@@ -1,4 +1,4 @@
-var CACHE_NAME = 'peta-kalitalang-v9';
+var CACHE_NAME = 'peta-kalitalang-v10';
 
 var CORE_ASSETS = [
     './',
