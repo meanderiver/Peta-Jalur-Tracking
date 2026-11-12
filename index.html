@@ -1298,7 +1298,7 @@
         <div class="partner-logos-bar"
             title="Program Pengabdian - Mahasiswa Berdampak, Diktisaintek, Ditjen Risbang, BIMA, UNNES, & Kab. Klaten">
             <img src="legend/logo-berdampak.png" alt="Logo Berdampak" class="partner-logo-item">
-            <img src="legend/logo-mahasiswa-berdampak.png" alt="Logo Mahasiswa Berdampak" class="partner-logo-item logo-wide">
+            <img src="legend/logo-mahasiswa-berdampak.png" alt="Logo Mahasiswa Berdampak" class="partner-logo-item logo-medium">
             <img src="legend/logo-diktisaintek.webp" alt="Logo Diktisaintek Berdampak" class="partner-logo-item logo-wide">
             <img src="legend/logo-risbang.webp" alt="Logo Ditjen Risbang" class="partner-logo-item logo-medium">
             <img src="legend/logo-bima.png" alt="Logo BIMA" class="partner-logo-item logo-wide">
@@ -1465,7 +1465,7 @@
             <!-- Baris 7 Logo Pengabdian di Dalam Modal Sambutan -->
             <div class="modal-partner-banner">
                 <img src="legend/logo-berdampak.png" alt="Berdampak">
-                <img src="legend/logo-mahasiswa-berdampak.png" alt="Mahasiswa Berdampak" class="logo-wide">
+                <img src="legend/logo-mahasiswa-berdampak.png" alt="Mahasiswa Berdampak" class="logo-medium">
                 <img src="legend/logo-diktisaintek.webp" alt="Diktisaintek Berdampak" class="logo-wide">
                 <img src="legend/logo-risbang.webp" alt="Ditjen Risbang" class="logo-medium">
                 <img src="legend/logo-bima.png" alt="BIMA" class="logo-wide">
@@ -3009,7 +3009,7 @@
                 './legend/logo-klaten.png'
             ];
             if ('caches' in window) {
-                caches.open('peta-kalitalang-v11').then(function (cache) {
+                caches.open('peta-kalitalang-v12').then(function (cache) {
                     return Promise.allSettled(urlsToCache.map(function (u) {
                         return fetch(new Request(u, { cache: 'no-store' })).then(function (res) {
                             if (res && res.status === 200) return cache.put(u, res);
