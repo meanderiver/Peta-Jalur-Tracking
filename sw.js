@@ -1,4 +1,4 @@
-var CACHE_NAME = 'peta-kalitalang-v10';
+var CACHE_NAME = 'peta-kalitalang-v11';
 
 var CORE_ASSETS = [
     './',
@@ -30,6 +30,7 @@ var CORE_ASSETS = [
     './legend/icon.png',
     './legend/logo-unnes.png',
     './legend/logo-berdampak.png',
+    './legend/logo-mahasiswa-berdampak.png',
     './legend/logo-diktisaintek.webp',
     './legend/logo-risbang.webp',
     './legend/logo-bima.png',

@@ -1293,11 +1293,12 @@
 </head>
 
 <body>
-    <!-- 1. Header Card + 6 Logo Program Pengabdian (Pojok Kiri Atas - Ringkas & Proporsional) -->
+    <!-- 1. Header Card + 7 Logo Program Pengabdian (Pojok Kiri Atas - Ringkas & Proporsional) -->
     <div class="header-card">
         <div class="partner-logos-bar"
-            title="Program Pengabdian - Diktisaintek Berdampak, Ditjen Risbang, BIMA, UNNES, & Kab. Klaten">
+            title="Program Pengabdian - Mahasiswa Berdampak, Diktisaintek, Ditjen Risbang, BIMA, UNNES, & Kab. Klaten">
             <img src="legend/logo-berdampak.png" alt="Logo Berdampak" class="partner-logo-item">
+            <img src="legend/logo-mahasiswa-berdampak.png" alt="Logo Mahasiswa Berdampak" class="partner-logo-item logo-wide">
             <img src="legend/logo-diktisaintek.webp" alt="Logo Diktisaintek Berdampak" class="partner-logo-item logo-wide">
             <img src="legend/logo-risbang.webp" alt="Logo Ditjen Risbang" class="partner-logo-item logo-medium">
             <img src="legend/logo-bima.png" alt="Logo BIMA" class="partner-logo-item logo-wide">
@@ -1461,9 +1462,10 @@
     <!-- Modal Panduan Penggunaan Peta & Identitas Pengabdian -->
     <div id="infoModal" class="modal-backdrop">
         <div class="modal-card">
-            <!-- Baris 6 Logo Pengabdian di Dalam Modal Sambutan -->
+            <!-- Baris 7 Logo Pengabdian di Dalam Modal Sambutan -->
             <div class="modal-partner-banner">
                 <img src="legend/logo-berdampak.png" alt="Berdampak">
+                <img src="legend/logo-mahasiswa-berdampak.png" alt="Mahasiswa Berdampak" class="logo-wide">
                 <img src="legend/logo-diktisaintek.webp" alt="Diktisaintek Berdampak" class="logo-wide">
                 <img src="legend/logo-risbang.webp" alt="Ditjen Risbang" class="logo-medium">
                 <img src="legend/logo-bima.png" alt="BIMA" class="logo-wide">
@@ -2999,6 +3001,7 @@
                 './data/JalurTracking_2.js',
                 './data/PosTracking_3.js',
                 './legend/logo-berdampak.png',
+                './legend/logo-mahasiswa-berdampak.png',
                 './legend/logo-diktisaintek.webp',
                 './legend/logo-risbang.webp',
                 './legend/logo-bima.png',
@@ -3006,7 +3009,7 @@
                 './legend/logo-klaten.png'
             ];
             if ('caches' in window) {
-                caches.open('peta-kalitalang-v9').then(function (cache) {
+                caches.open('peta-kalitalang-v11').then(function (cache) {
                     return Promise.allSettled(urlsToCache.map(function (u) {
                         return fetch(new Request(u, { cache: 'no-store' })).then(function (res) {
                             if (res && res.status === 200) return cache.put(u, res);
