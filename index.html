@@ -3009,7 +3009,7 @@
                 './legend/logo-klaten.png'
             ];
             if ('caches' in window) {
-                caches.open('peta-kalitalang-v12').then(function (cache) {
+                caches.open('peta-kalitalang-v13').then(function (cache) {
                     return Promise.allSettled(urlsToCache.map(function (u) {
                         return fetch(new Request(u, { cache: 'no-store' })).then(function (res) {
                             if (res && res.status === 200) return cache.put(u, res);
